@@ -13,7 +13,7 @@
 3. Aguarde a publicação e abra o endereço HTTPS gerado.
 
 ## Regra de leitura
-Cada módulo começa a contar os dias na primeira abertura naquele aparelho: capítulo 1 fica disponível imediatamente; cada virada de data local libera mais um capítulo. Os capítulos já liberados continuam acessíveis. A apresentação, quando existente, está incluída no JSON como conteúdo editorial, mas não consome um dia de capítulo.
+Cada módulo registra a data da primeira abertura e o progresso de leitura naquele aparelho. A navegação permite percorrer todos os capítulos; a contagem diária é mantida como registro de acompanhamento e não bloqueia capítulos. A apresentação, quando existente, está incluída no JSON como conteúdo editorial e não consome um dia de capítulo.
 
 ## Observação importante sobre a data
 Como esta é uma aplicação estática, sem servidor ou autenticação, o controle diário usa a data do aparelho e armazenamento local. O código impede regressão simples da data, mas não consegue impedir que alguém adiante manualmente o relógio do celular. Uma validação antifraude real exigiria um serviço de backend; isso também afetaria a experiência offline.
@@ -30,3 +30,11 @@ Os JSONs foram extraídos dos quatro DOCX enviados nesta conversa. Foram mantido
 - Barra inferior fixa: Início, Leitura, Créditos e Site.
 - Ícone PNG próprio e tela de abertura com a arte Vinde a Mim.
 - Navegação Anterior/Próxima agora permite percorrer todos os capítulos do módulo. Isso substitui o bloqueio de capítulos futuros da versão anterior; a marcação diária continua sendo calculada, mas não restringe a navegação.
+
+
+## Módulo incluído — Uma Aliança, Uma Graça, Uma História
+- Livro de Ricardo Augusto de Oliveira, com o subtítulo “A fidelidade de Deus na história da redenção”.
+- Prólogo disponibilizado como apresentação, sem consumir capítulo.
+- Doze capítulos numerados e o epílogo, totalizando 13 unidades de leitura.
+- Conteúdo organizado a partir do PDF fornecido, preservando títulos, subtítulos e blocos de texto.
+- O módulo funciona offline depois que o novo arquivo JSON for carregado e armazenado no cache do aplicativo.

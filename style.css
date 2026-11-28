@@ -73,3 +73,7 @@ button{font:inherit}
 .locked-message{padding:14px;border-radius:12px;background:#fff5df;color:#76551a;font-size:13px;line-height:1.5}
 @media(min-width:700px){.app-shell{padding-top:30px}.home-welcome{padding-top:20px}.book-card{min-height:102px}.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,100%);border:1px solid #dce7ed;border-bottom:0;border-radius:18px 18px 0 0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Identidade do módulo Uma Aliança, Uma Graça, Uma História */
+.book-card:nth-child(5) .book-art{background:linear-gradient(145deg,#d8c7a1,#98754b 58%,#273d54);font-size:15px;letter-spacing:-.04em}
+.chapter-subtitle{margin-top:-8px!important;color:#648095!important;font-size:15px!important;font-style:italic;line-height:1.5}

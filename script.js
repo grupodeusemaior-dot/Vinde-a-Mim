@@ -2,7 +2,8 @@ const BOOKS = [
   {id:"vinde-volume-1",title:"Vinde a Mim — Volume 1",file:"./dados/vinde-volume-1.json",description:"Devocionais bíblicos"},
   {id:"vinde-volume-2",title:"Vinde a Mim — Volume 2",file:"./dados/vinde-volume-2.json",description:"Continuação dos devocionais"},
   {id:"samanta",title:"Samanta — Os caminhos da vida",file:"./dados/samanta.json",description:"Uma jornada de fé e amadurecimento"},
-  {id:"caminhos-jose",title:"Os Caminhos de José",file:"./dados/caminhos-jose.json",description:"Uma jornada de fé, graça e esperança"}
+  {id:"caminhos-jose",title:"Os Caminhos de José",file:"./dados/caminhos-jose.json",description:"Uma jornada de fé, graça e esperança"},
+  {id:"uma-alianca-uma-graca-uma-historia",title:"Uma Aliança, Uma Graça, Uma História",file:"./dados/uma-alianca-uma-graca-uma-historia.json",description:"A fidelidade de Deus na história da redenção"}
 ];
 const $ = id => document.getElementById(id);
 const state={book:null,data:null,index:0,font:21,showPresentation:false};
@@ -18,7 +19,7 @@ function renderBooks(){
   $("bookGrid").innerHTML="";
   BOOKS.forEach((book,i)=>{
     const b=document.createElement("button");b.className="book-card";
-    b.innerHTML=`<span class="book-art">${["V1","V2","S","J"][i]}</span><span class="book-info"><strong>${book.title}</strong><small>${book.description}</small></span><span class="book-arrow">›</span>`;
+    b.innerHTML=`<span class="book-art">${["V1","V2","S","J","AGH"][i]}</span><span class="book-info"><strong>${book.title}</strong><small>${book.description}</small></span><span class="book-arrow">›</span>`;
     b.addEventListener("click",()=>openBook(book));$("bookGrid").appendChild(b);
   });
 }
@@ -36,7 +37,7 @@ async function openBook(book){
     if(today>entry.lastDate)entry.lastDate=today;
     safeWrite("rdm-progress",progress);
     const unlocked=Math.min(state.data.capitulos.length-1,Math.max(0,dayDiff(entry.startDate,entry.lastDate)));
-    state.index=Math.min(unlocked,Math.max(0,entry.lastIndex||0));
+    state.index=Math.min(state.data.capitulos.length-1,Math.max(0,entry.lastIndex||0));
     $("homeView").hidden=true;$("readerView").hidden=false;setActiveNav("navRead");
     $("readerBookline").textContent=book.title.toUpperCase();
     $("presentationBtn").hidden=!state.data.apresentacao;
@@ -52,13 +53,15 @@ function currentUnlocked(){
   return Math.min(state.data.capitulos.length-1,Math.max(0,dayDiff(entry.startDate,entry.lastDate)));
 }
 function renderReader(){
-  const unlocked=currentUnlocked(),content=$("readerContent");
-  if(!state.showPresentation && (!state.data.capitulos[state.index] || state.index>unlocked))state.index=unlocked;
+  currentUnlocked();
+  const content=$("readerContent");
+  if(!state.showPresentation && !state.data.capitulos[state.index])state.index=0;
   const chapter=state.showPresentation?state.data.apresentacao:state.data.capitulos[state.index];
   content.innerHTML="";
   const label=document.createElement("div");label.className="day-label";
-  label.textContent=state.showPresentation?"APRESENTAÇÃO":`DIA ${String(state.index+1).padStart(2,"0")}`;
+  label.textContent=state.showPresentation?"APRESENTAÇÃO":(chapter.tipo==="epilogo"?"EPÍLOGO":`DIA ${String(state.index+1).padStart(2,"0")}`);
   const h=document.createElement("h1");h.textContent=chapter.titulo;content.append(label,h);
+  if(chapter.subtitulo){const sub=document.createElement("p");sub.className="chapter-subtitle";sub.textContent=chapter.subtitulo;content.appendChild(sub)}
   (chapter.paragrafos||[]).forEach(text=>{const p=document.createElement("p");p.textContent=text;content.appendChild(p)});
   document.documentElement.style.setProperty("--reader-size",state.font+"px");
   setTimeout(()=>{$("launchSplash")?.classList.add("hide")},1050);
